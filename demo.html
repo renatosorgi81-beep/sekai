@@ -2806,11 +2806,19 @@ function showMapUI() {
 
 // ══ GOAREA ══
 function goArea(id) {
-  if(id === 'village') {
-    launchAreaPage('village-standalone.html');
-  } else {
-    launchAreaPage('village-standalone.html'); // placeholder per altre aree
+  if (id === 'village') {
+    window.location.href = 'village-standalone.html';
+    return;
   }
+  const labels = {
+    forest: 'Foresta dei Sogni',
+    lake: 'Lago della Luna',
+    library: 'Biblioteca delle Storie',
+    hill: 'Collina delle Stelle',
+    port: 'Porto delle Avventure',
+    garden: 'Giardino della Serenità'
+  };
+  alert((labels[id] || 'Quest\'area') + ' è ancora in sviluppo.');
 }
 
 // ══ LAUNCH AREA ══
@@ -3184,8 +3192,11 @@ function doLogout() {
 
 // ══ WORLD (placeholder per altre aree) ══
 function initWorld() {}
-function openMap() { document.getElementById('map')?.classList.remove('hidden'); }
-function closeMap() { document.getElementById('map')?.classList.add('hidden'); }
+function openMap() { showMapUI(); }
+function closeMap() {
+  const map = document.getElementById('map-ui');
+  if (map) map.style.display = 'none';
+}
 function navArea(dir) {}
 function toggleSnd() {}
 
