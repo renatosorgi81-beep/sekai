@@ -708,6 +708,10 @@ window.VILLAGE_NAMES = NAMES;
 // ══════════════════════════════════════════════════════════════
 'use strict';
 
+// Casa personale non ancora integrata nella build standalone.
+// Manteniamo il riferimento nullo per evitare errori di avvio.
+let playerHouse = null;
+
 // ── DIMENSIONI MONDO ──
 const WORLD_W = 2900;
 const WORLD_H = 2000;
@@ -1822,7 +1826,7 @@ function start(){
   seedTrees();
   initAvatars();
   buildPlacesBar();
-  initPlayerHouse();
+  // Casa personale temporaneamente disattivata nella build standalone.
   // nascondi loading
   setTimeout(()=>{
     document.getElementById('loading').classList.add('hidden');
