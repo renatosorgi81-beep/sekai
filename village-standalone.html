@@ -1745,14 +1745,11 @@ function goBack(){
   if(window.parent && window.parent!==window){
     window.parent.postMessage({type:'BACK_TO_MAP'},'*');
   } else {
-    showToast('Sei già nel villaggio. (Modalità standalone)');
+    window.location.href = 'demo.html';
   }
 }
 window.goBack=goBack;
-// mostra il pulsante "Mappa" solo se in iframe
-if(window.parent && window.parent!==window){
-  document.getElementById('back-btn').style.display='flex';
-}
+document.getElementById('back-btn').style.display='flex';
 
 // ══ NOTTE: overlay luce ambientale ══════════════════════════════
 function drawAmbientOverlay(sky){
